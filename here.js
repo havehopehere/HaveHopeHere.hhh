@@ -89,6 +89,8 @@ function hideAllPages() {
 function makeRoomWord() {
   roomWord.innerHTML = "";
 
+  const isMobile = window.innerWidth <= 768;
+
   const letters = ["r", "o", "o", "o", "O", "o", "o", "0", "o", "O", "o", "o", "m"];
 
   let x = 0;
@@ -99,12 +101,17 @@ function makeRoomWord() {
     span.className = "room-letter";
     span.innerText = letter;
 
-    x += random(24, 58);
-    y += random(2, 18);
+    if (isMobile) {
+      x += random(14, 30);
+      y += random(3, 11);
+    } else {
+      x += random(24, 58);
+      y += random(2, 18);
+    }
 
     const size = letter === "r" || letter === "m"
-      ? random(54, 82)
-      : random(42, 120);
+      ? isMobile ? random(36, 56) : random(54, 82)
+      : isMobile ? random(30, 72) : random(42, 120);
 
     const rotate = random(-18, 18);
     const stretch = random(1.05, 1.55);
@@ -135,6 +142,8 @@ function darkenRoomWord() {
 function scatterObjects() {
   objectField.innerHTML = "";
 
+  const isMobile = window.innerWidth <= 768;
+
   objects.forEach((object) => {
     const button = document.createElement("button");
 
@@ -142,9 +151,16 @@ function scatterObjects() {
     button.innerText = object.icon;
     button.title = object.name;
 
-    button.style.left = random(6, 88) + "vw";
-    button.style.top = random(24, 84) + "vh";
-    button.style.fontSize = random(38, 88) + "px";
+    if (isMobile) {
+      button.style.left = random(10, 78) + "vw";
+      button.style.top = random(28, 78) + "vh";
+      button.style.fontSize = random(30, 58) + "px";
+    } else {
+      button.style.left = random(6, 88) + "vw";
+      button.style.top = random(24, 84) + "vh";
+      button.style.fontSize = random(38, 88) + "px";
+    }
+
     button.style.transform = `rotate(${random(-28, 28)}deg)`;
 
     button.addEventListener("click", (event) => {
