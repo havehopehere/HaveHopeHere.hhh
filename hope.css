@@ -308,3 +308,76 @@ body {
   display: flex;
 }
 }
+
+/* 기존 style.css 맨 아래에 추가해도 되고, 전체 교체해도 됨 */
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  #introPage {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  #introTitle {
+    font-size: clamp(56px, 22vw, 110px);
+    transform: translateX(-20vw) scaleX(0.62) scaleY(1.55);
+  }
+
+  @keyframes introIn {
+    to {
+      opacity: 1;
+      transform: translateX(0) scaleX(0.62) scaleY(1.55);
+    }
+  }
+
+  #roomWord {
+    top: 5vh;
+    left: 5vw;
+    width: 90vw;
+    height: 24vh;
+  }
+
+  .room-letter {
+    max-font-size: 80px;
+  }
+
+  .emoji-object {
+    font-size: 42px !important;
+  }
+
+  #curseText {
+    font-size: 28vw;
+    transform: scaleX(0.62) scaleY(2.1);
+  }
+
+  #fingerEmoji {
+    font-size: 42vw;
+  }
+
+  .error-content h1 {
+    font-size: 56px;
+  }
+
+  .error-content p {
+    font-size: 16px;
+  }
+
+  #errorPage {
+    padding: 6vh 6vw;
+  }
+}
+
+@media (max-width: 480px) {
+  #introTitle {
+    font-size: clamp(48px, 24vw, 90px);
+  }
+
+  #curseText {
+    font-size: 32vw;
+    letter-spacing: -0.16em;
+  }
+
+  #fingerEmoji {
+    font-size: 50vw;
+  }
+}
